@@ -1,0 +1,253 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Irfan Shahariyar — Admin 4.0</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#0b0913;color:#f7f3ff;font:16px system-ui,sans-serif}
+main{width:min(780px,94%);margin:32px auto}.box{background:#171326;border:1px solid #392b52;border-radius:18px;padding:22px;margin:16px 0}
+h1 span{color:#a78bfa}p,small{color:#b8afca}.field{display:grid;gap:7px;margin:14px 0}
+label{font-weight:650}input,textarea{width:100%;padding:12px;border:1px solid #51436e;border-radius:10px;background:#100d1e;color:white;font:inherit}
+button{padding:12px 16px;border:0;border-radius:10px;background:linear-gradient(100deg,#8b5cf6,#c026d3);color:white;font-weight:750;cursor:pointer}
+.secondary{background:#302047;border:1px solid #625080}.row{display:flex;gap:12px;flex-wrap:wrap}#status{color:#c4b5fd;min-height:24px}
+.warning{border-left:4px solid #eab308;padding:12px;background:#29220f;border-radius:8px;color:#fef3c7}
+[hidden]{display:none!important}
+</style>
+
+<style>
+body{background:#0b0a08!important;color:#fff8e9!important}
+.box{border-color:#705322!important}
+h1,h2{color:#e4c477!important}
+button{background:linear-gradient(100deg,#9b742d,#e2bd68)!important;color:#100d07!important}
+</style>
+</head>
+<body>
+<main>
+<h1>IRFAN SHAHARIYAR <span>ADMIN</span></h1>
+<p>Admin sign-in and website editor • Compatible with Portfolio 4.0</p>
+
+<section class="box" id="loginBox">
+<h2>Admin Login</h2>
+<form id="loginForm">
+<div class="field"><label for="loginEmail">Admin Email</label><input id="loginEmail" type="email" autocomplete="username" required></div>
+<div class="field"><label for="loginPassword">Password</label><input id="loginPassword" type="password" autocomplete="current-password" required></div>
+<button type="submit">Login</button>
+<p id="loginStatus" role="status"></p>
+</form>
+</section>
+
+<section class="box" id="editorBox" hidden>
+<h2>Website Editor</h2>
+<p>তোমার সর্বশেষ personal website HTML ফাইলটি নির্বাচন করো। নিচের তথ্য বদলে নতুন HTML ডাউনলোড করো।</p>
+<div class="field"><label for="siteFile">Current website HTML file</label><input id="siteFile" type="file" accept=".html,text/html"></div>
+<p id="loadStatus">এখনো কোনো ফাইল নির্বাচন করা হয়নি।</p>
+<form id="editorForm" hidden>
+<div class="field"><label for="personName">Name</label><input id="personName" value="Irfan Shahariyar"></div>
+<div class="field"><label for="bio">Bio</label><textarea id="bio" rows="3"></textarea></div>
+<div class="field"><label for="className">Class</label><input id="className" value="Class Ten (10)"></div>
+<div class="field"><label for="school">Institution</label><input id="school"></div>
+<div class="field"><label for="phone">WhatsApp number</label><input id="phone" value="01312226970"></div>
+<div class="field"><label for="facebook">Facebook link</label><input id="facebook" type="url"></div>
+<div class="field"><label for="email">Contact email</label><input id="email" type="email"></div>
+<div class="field"><label for="locationName">Location</label><input id="locationName" value="Chunati, Lohagara, Chattogram, Bangladesh"></div>
+<div class="field"><label for="postalCode">Postal code</label><input id="postalCode" value="4398"></div>
+<div class="field"><label for="photo">New profile photo (optional)</label><input id="photo" type="file" accept="image/*"><small>Selected image will be embedded into the downloaded HTML.</small></div>
+<div class="field"><label for="cvPdf">Replace My CV PDF (optional)</label><input id="cvPdf" type="file" accept="application/pdf,.pdf"><small>Choose a new PDF to replace the CV currently embedded in the website.</small></div>
+<div class="row"><button type="submit">Download Updated Website</button><button class="secondary" type="button" id="logout">Logout</button></div>
+<p id="status" role="status"></p>
+</form>
+</section>
+
+<section class="box">
+<h2>How to use</h2>
+<ol>
+<li>তোমার সর্বশেষ <b>personal website HTML</b> ফাইলটি নির্বাচন করো।</li>
+<li>Edit the details you want to change.</li>
+<li>Press “Download Updated Website”.</li>
+<li>Upload the newly downloaded HTML file to your hosting to publish the changes.</li>
+</ol>
+<div class="warning"><b>গুরুত্বপূর্ণ:</b> এটি browser-এ চলা একটি local HTML editor। Login-এর email/password source code থেকে দেখা সম্ভব—এটি নিরাপদ server login নয়। এখানে পরিবর্তন করলে নতুন website HTML ডাউনলোড হবে; hosting-এ সেটি আপলোড না করা পর্যন্ত live website বদলাবে না।</div>
+</section>
+
+<section class="box">
+<h2>Portfolio 4.0 — Publishing Notes</h2>
+<p>Upload the generated <b>irfan_shahariyar_portfolio_4_0.html</b> to your GitHub Pages repository as <b>index.html</b> (or replace the existing homepage file).</p>
+<p><b>Important:</b> this browser-based editor downloads an updated HTML file; it does not automatically publish to GitHub. A real multi-user admin dashboard requires a secure backend or GitHub authentication flow. Never put a GitHub access token or password in public HTML.</p>
+</section>
+</main>
+<script>
+const ADMIN_EMAIL = "Irfanshahariyar70@gmail.com";
+const ADMIN_PASSWORD = "789056";
+const $ = id => document.getElementById(id);
+let sourceHTML = "";
+
+$("loginEmail").value = ADMIN_EMAIL;
+$("loginForm").addEventListener("submit", event => {
+  event.preventDefault();
+  const email = $("loginEmail").value.trim().toLowerCase();
+  const password = $("loginPassword").value;
+  if (email === ADMIN_EMAIL.toLowerCase() && password === ADMIN_PASSWORD) {
+    $("loginBox").hidden = true;
+    $("editorBox").hidden = false;
+    $("loginStatus").textContent = "";
+  } else {
+    $("loginStatus").textContent = "Email অথবা password সঠিক নয়।";
+  }
+});
+
+$("logout").addEventListener("click", () => {
+  $("editorBox").hidden = true;
+  $("loginBox").hidden = false;
+  $("loginPassword").value = "";
+});
+
+$("siteFile").addEventListener("change", async event => {
+  const file = event.target.files[0];
+  if (!file) return;
+  sourceHTML = await file.text();
+  if (!sourceHTML.toLowerCase().includes("</html>")) {
+    $("loadStatus").textContent = "এটি সঠিক HTML website file মনে হচ্ছে না।";
+    sourceHTML = "";
+    $("editorForm").hidden = true;
+    return;
+  }
+
+  const doc = new DOMParser().parseFromString(sourceHTML, "text/html");
+  const value = selector => doc.querySelector(selector)?.textContent.trim() || "";
+  const heroName = value(".hero h1 span") || value("h1 span") || "Irfan Shahariyar";
+  $("personName").value = heroName;
+  $("bio").value = value("#about .card p");
+  $("className").value = value("#education .card h3") || "Class Ten (10)";
+  $("school").value = doc.querySelectorAll("#education .card h3")[1]?.textContent.trim() || "";
+
+  const waLink = doc.querySelector('a[href*="wa.me/"]');
+  const waMatch = waLink?.href.match(/wa\.me\/(\d+)/);
+  $("phone").value = waMatch ? waMatch[1] : "01312226970";
+
+  const fbLink = doc.querySelector('a[href*="facebook.com"]');
+  $("facebook").value = fbLink?.href || "";
+  const mailLink = doc.querySelector('a[href^="mailto:"]');
+  $("email").value = mailLink ? mailLink.getAttribute("href").replace(/^mailto:/i, "") : "";
+  const locationSection = doc.querySelector("#location");
+  $("locationName").value = locationSection?.querySelector(".section-head .sub")?.textContent.trim() || "Chunati, Lohagara, Chattogram, Bangladesh";
+  const postalText = locationSection ? [...locationSection.querySelectorAll("p")].find(p => p.textContent.includes("Postal Code")) : null;
+  $("postalCode").value = postalText?.textContent.replace(/.*Postal Code:\s*/i, "").trim() || "4398";
+
+  $("loadStatus").textContent = "Website file loaded. এখন তথ্য পরিবর্তন করো।";
+  $("editorForm").hidden = false;
+});
+
+function replaceText(doc, selector, value) {
+  const element = doc.querySelector(selector);
+  if (element) element.textContent = value;
+}
+function escapeRegExp(value) {
+  return value.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+}
+$("editorForm").addEventListener("submit", async event => {
+  event.preventDefault();
+  if (!sourceHTML) {
+    $("status").textContent = "আগে website HTML ফাইল নির্বাচন করো।";
+    return;
+  }
+  const doc = new DOMParser().parseFromString(sourceHTML, "text/html");
+  const name = $("personName").value.trim();
+  const bio = $("bio").value.trim();
+  const className = $("className").value.trim();
+  const school = $("school").value.trim();
+  const phoneRaw = $("phone").value.trim();
+  const phone = phoneRaw.replace(/\D/g, "");
+  const wa = phone.startsWith("880") ? phone : (phone.startsWith("0") ? "88" + phone : "880" + phone);
+  const facebook = $("facebook").value.trim();
+  const email = $("email").value.trim();
+  const locationName = $("locationName").value.trim();
+  const postalCode = $("postalCode").value.trim();
+
+  doc.title = name + " | Personal Website";
+  const heroName = doc.querySelector(".hero h1 span");
+  if (heroName) heroName.textContent = name;
+  const aboutP = doc.querySelector("#about .card p");
+  if (aboutP) aboutP.textContent = bio || ("My name is " + name + ". I am a student.");
+  const educationCards = doc.querySelectorAll("#education .card");
+  if (educationCards[0]?.querySelector("h3")) educationCards[0].querySelector("h3").textContent = className;
+  if (educationCards[1]?.querySelector("h3")) educationCards[1].querySelector("h3").textContent = school;
+
+  doc.querySelectorAll('a[href*="wa.me/"]').forEach(a => a.href = "https://wa.me/" + wa);
+  doc.querySelectorAll('a[href*="facebook.com"]').forEach(a => a.href = facebook);
+  doc.querySelectorAll('a[href^="mailto:"]').forEach(a => a.href = "mailto:" + email);
+
+  const locationSection = doc.querySelector("#location");
+  if (locationSection) {
+    const locationSub = locationSection.querySelector(".section-head .sub");
+    if (locationSub) locationSub.textContent = locationName;
+    const locationHeading = locationSection.querySelector(".card h3");
+    if (locationHeading) locationHeading.textContent = "📍 " + locationName.split(",")[0];
+    const locationParagraphs = locationSection.querySelectorAll(".card p");
+    if (locationParagraphs[0]) locationParagraphs[0].textContent = locationName;
+    const postalParagraph = [...locationParagraphs].find(p => p.textContent.includes("Postal Code"));
+    if (postalParagraph) postalParagraph.innerHTML = "<strong>Postal Code:</strong> " + postalCode;
+    const mapUrl = "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(locationName);
+    const mapLink = locationSection.querySelector('a[href*="google.com/maps"]');
+    if (mapLink) mapLink.href = mapUrl;
+    const mapFrame = locationSection.querySelector("iframe");
+    if (mapFrame) mapFrame.src = "https://maps.google.com/maps?q=" + encodeURIComponent(locationName) + "&t=&z=12&ie=UTF8&iwloc=&output=embed";
+  }
+
+  const cvHeading = doc.querySelector("#cv .card h3");
+  if (cvHeading) cvHeading.textContent = name + " — CV";
+
+  const contactEmailText = [...doc.querySelectorAll("#contact p")].find(p => p.textContent.includes("@"));
+  if (contactEmailText) contactEmailText.textContent = "Write to me at " + email;
+
+  const photoFile = $("photo").files[0];
+  const cvFile = $("cvPdf").files[0];
+
+  const applyCV = (pdfData) => {
+    if (!pdfData) return;
+    doc.querySelectorAll('#cv a[href^="data:application/pdf"], #cv a[href$=".pdf"]').forEach(a => {
+      a.href = pdfData;
+    });
+    const preview = doc.querySelector('#cv iframe');
+    if (preview) preview.src = pdfData;
+  };
+
+  const applyPhoto = (photoData) => {
+    if (photoData) {
+      const image = doc.querySelector(".photo-box img");
+      if (image) image.src = photoData;
+    }
+    if (cvFile) {
+      const reader = new FileReader();
+      reader.onload = () => { applyCV(reader.result); downloadDoc(doc, name); };
+      reader.readAsDataURL(cvFile);
+    } else {
+      downloadDoc(doc, name);
+    }
+  };
+
+  if (photoFile) {
+    const reader = new FileReader();
+    reader.onload = () => applyPhoto(reader.result);
+    reader.readAsDataURL(photoFile);
+  } else {
+    applyPhoto(null);
+  }
+});
+
+function downloadDoc(doc, name) {
+  const output = "<!doctype html>\n" + doc.documentElement.outerHTML;
+  const blob = new Blob([output], {type:"text/html;charset=utf-8"});
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = (name.toLowerCase().replace(/[^a-z0-9]+/g,"_") || "personal") + "_website.html";
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 1500);
+  $("status").textContent = "Portfolio 4.0-এর আপডেটেড website HTML ডাউনলোড হয়েছে। GitHub-এ index.html নামে আপলোড করলে পরিবর্তন প্রকাশ হবে।";
+}
+</script>
+</body>
+</html>
